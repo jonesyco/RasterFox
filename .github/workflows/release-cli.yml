@@ -1,0 +1,61 @@
+name: Release CLI
+
+on:
+  push:
+    tags:
+      - v*
+
+permissions:
+  contents: write
+
+jobs:
+  build-cli:
+    name: CLI artifact (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact_name: rasterfox-linux-x86_64
+            binary_path: target/release/rasterfox-cli
+          - os: macos-latest
+            artifact_name: rasterfox-macos-x86_64
+            binary_path: target/release/rasterfox-cli
+          - os: windows-latest
+            artifact_name: rasterfox-windows-x86_64.exe
+            binary_path: target/release/rasterfox-cli.exe
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build CLI
+        run: cargo build -p rasterfox-cli --release
+
+      - name: Upload CLI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.binary_path }}
+
+  publish-release:
+    name: Publish GitHub release
+    needs: build-cli
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: Publish release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/**/*
+          generate_release_notes: true

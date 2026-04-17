@@ -1,11 +1,13 @@
 # RasterFox
 
+[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![Release CLI](https://img.shields.io/badge/Release-CLI-6366f1?logo=github&logoColor=white)](.github/workflows/release-cli.yml)
 ![Rust](https://img.shields.io/badge/Rust-1.95%2B-000000?logo=rust&logoColor=white)
 ![Tauri](https://img.shields.io/badge/Tauri-2.x-24C8DB?logo=tauri&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20macOS%20%7C%20Linux-4c8bf5)
 ![Status](https://img.shields.io/badge/status-alpha-f59e0b)
-![License](https://img.shields.io/badge/license-ISC-22c55e)
+[![License](https://img.shields.io/badge/license-ISC-22c55e)](LICENSE)
 
 RasterFox is a cross-platform desktop and CLI application for converting Sony ARW RAW files to JPG or PNG. It uses a shared Rust core for decoding and image generation, with a Tauri desktop shell and a command-line interface layered on top.
 
