@@ -1,0 +1,9 @@
+[package]
+name = "rasterfox-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+clap = { version = "4.5.49", features = ["derive"] }
+rasterfox-core = { path = "../core" }

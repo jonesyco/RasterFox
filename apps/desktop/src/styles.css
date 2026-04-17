@@ -1,0 +1,243 @@
+:root {
+  color-scheme: light;
+  --bg: #f5efe4;
+  --panel: rgba(255, 251, 244, 0.88);
+  --panel-strong: #fffaf2;
+  --text: #1f1a17;
+  --muted: #6a5b50;
+  --border: rgba(82, 65, 49, 0.16);
+  --accent: #d85f2d;
+  --accent-ink: #fff7f0;
+  --shadow: 0 18px 60px rgba(87, 65, 42, 0.14);
+  font-family: "Segoe UI", "Aptos", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(216, 95, 45, 0.18), transparent 32%),
+    radial-gradient(circle at right center, rgba(53, 102, 95, 0.14), transparent 28%),
+    linear-gradient(180deg, #f8f1e4 0%, #efe5d8 100%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.95rem 1.4rem;
+  background: #2b2520;
+  color: #fff8ee;
+  cursor: pointer;
+  transition: transform 140ms ease, opacity 140ms ease, background 140ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+button.secondary {
+  background: #ece0d2;
+  color: #342920;
+}
+
+button.accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+input,
+select {
+  width: 100%;
+  margin-top: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.8rem 0.9rem;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.app-shell {
+  width: min(1120px, calc(100vw - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.hero-panel,
+.control-panel,
+.results-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.hero-panel {
+  padding: 2rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.hero-panel h1 {
+  margin: 0.6rem 0 0;
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 7vw, 4.75rem);
+  line-height: 0.95;
+}
+
+.hero-copy {
+  margin: 1rem 0 0;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.control-panel {
+  margin-top: 1.25rem;
+  padding: 1.5rem;
+}
+
+.control-row,
+.toggle-row {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.field-grid,
+.status-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+label {
+  display: block;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.toggle-row {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.toggle-row label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.toggle-row input {
+  width: auto;
+  margin: 0;
+}
+
+.status-grid article,
+.result-card {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 1rem;
+  background: var(--panel-strong);
+}
+
+.status-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.status-grid strong {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1.3rem;
+}
+
+.status-grid p,
+.result-card p,
+.result-card small,
+.placeholder {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.error-banner {
+  margin: 1rem 0 0;
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  background: rgba(171, 30, 20, 0.12);
+  border: 1px solid rgba(171, 30, 20, 0.18);
+  color: #7b1f14;
+}
+
+.results-panel {
+  margin-top: 1.25rem;
+  padding: 1.5rem;
+}
+
+.results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.results-header h2 {
+  margin: 0;
+}
+
+.results-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.result-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+@media (max-width: 800px) {
+  .app-shell {
+    width: min(100vw - 1rem, 1120px);
+    padding-top: 0.75rem;
+  }
+
+  .hero-panel,
+  .control-panel,
+  .results-panel {
+    border-radius: 24px;
+  }
+
+  .field-grid,
+  .status-grid {
+    grid-template-columns: 1fr;
+  }
+}

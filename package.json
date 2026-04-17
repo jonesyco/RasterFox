@@ -1,0 +1,18 @@
+{
+  "name": "rasterfox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cross-platform ARW to JPG/PNG converter with a shared Rust core, CLI, and desktop shell.",
+  "license": "ISC",
+  "scripts": {
+    "check": "cargo check --workspace",
+    "test": "cargo test --workspace",
+    "cli": "cargo run -p rasterfox-cli --",
+    "desktop:dev": "npm --prefix apps/desktop run tauri dev",
+    "desktop:build": "npm --prefix apps/desktop run tauri build",
+    "desktop:frontend": "npm --prefix apps/desktop run dev"
+  },
+  "dependencies": {
+    "cargo": "^0.8.0"
+  }
+}
