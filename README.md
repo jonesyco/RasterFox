@@ -2,6 +2,7 @@
 
 [![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 [![Release CLI](https://img.shields.io/badge/Release-CLI-6366f1?logo=github&logoColor=white)](.github/workflows/release-cli.yml)
+[![Release Desktop](https://img.shields.io/badge/Release-Desktop-0f766e?logo=tauri&logoColor=white)](.github/workflows/release-desktop.yml)
 ![Rust](https://img.shields.io/badge/Rust-1.95%2B-000000?logo=rust&logoColor=white)
 ![Tauri](https://img.shields.io/badge/Tauri-2.x-24C8DB?logo=tauri&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
